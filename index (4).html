@@ -1621,8 +1621,7 @@ paintRing();
 /* ---------- clocks ---------- */
 var zones=[['Pakistan','Asia/Karachi',1],['Singapore','Asia/Singapore'],['Central Europe','Europe/Berlin'],['US East','America/New_York'],['US West','America/Los_Angeles']];
 var clockBox=$('#clocks');
-clockBox.innerHTML=zones.map(function(z){return '<div class="clock'+(z[2]?' home':'')+'"><b>--:--</b><span>'+z[0]+(z[2]?' (home)':'')+'</span></div>'}).join('');
-var clockEls=$$('.clock b',clockBox);
+
 var fmts=zones.map(function(z){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:z[1]})}catch(e){return null}});
 function tick(){var d=new Date();fmts.forEach(function(f,i){if(f)clockEls[i].textContent=f.format(d)})}
 tick();setInterval(tick,15000);
